@@ -1,68 +1,74 @@
+import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { brandConfig } from "@/config/brand";
-import { ShieldCheck, BookOpen, CheckCircle } from "lucide-react";
 
-export const metadata = {
-  title: `संपादकीय एवं संशोधन नीति (Editorial Policy) | ${brandConfig.nameHi}`,
-  description: `${brandConfig.nameHi} की संपादकीय नीति, धार्मिक सामग्री का शास्त्रीय सत्यापन, स्रोत संदर्भ एवं उपयोगकर्ता संशोधन प्रक्रिया।`,
+export const metadata: Metadata = {
+  title: "संपादकीय नीति (Editorial Policy)",
+  description: `${brandConfig.nameHi} पर सामग्री कैसे चुनी, जाँची, प्रकाशित और सुधारी जाती है।`,
+  alternates: { canonical: "/editorial-policy" },
 };
+
+const sections: Array<{ title: string; body: string[] }> = [
+  {
+    title: "1. स्रोत और प्रमाण",
+    body: [
+      "हर मंत्र, श्लोक, स्तोत्र, आरती और चालीसा के साथ उसका स्रोत (ग्रंथ, रचयिता या परंपरा) दर्ज किया जाता है। जहाँ स्रोत की पुष्टि नहीं हो पाई, वहाँ पृष्ठ पर यह स्पष्ट लिखा जाता है।",
+      "संस्कृत पाठ प्रकाशित करने से पहले उसे किसी मानक मुद्रित संस्करण से मिलाया जाता है। मिलान न होने तक पाठ समीक्षा में रहता है, प्रकाशित नहीं होता।",
+    ],
+  },
+  {
+    title: "2. तथ्य और आस्था में अंतर",
+    body: [
+      "ऐतिहासिक तथ्य, पौराणिक कथा और लोक-मान्यता को अलग-अलग लिखा जाता है।",
+      "मंदिर के दर्शन-समय, पता और संपर्क केवल मंदिर या सरकारी स्रोत से लिए जाते हैं। जहाँ ऐसा स्रोत नहीं मिला, वहाँ समय नहीं दिखाया जाता।",
+    ],
+  },
+  {
+    title: "3. पंचांग और राशिफल",
+    body: [
+      "पंचांग हमारी अपनी गणना से बनता है; किस विधि और किस स्थान के लिए गणना हुई, यह हर पृष्ठ पर लिखा होता है।",
+      "राशिफल परंपरागत ज्योतिष पर आधारित मार्गदर्शन है, वैज्ञानिक भविष्यवाणी नहीं। स्वास्थ्य, धन या कानून से जुड़े निर्णय विशेषज्ञ की सलाह से लें।",
+    ],
+  },
+  {
+    title: "4. चमत्कारिक दावे नहीं",
+    body: [
+      "हम किसी मंत्र, रत्न या पूजा से रोग-मुक्ति, धन-प्राप्ति या चमत्कार की गारंटी नहीं देते।",
+    ],
+  },
+  {
+    title: "5. सामग्री की स्थिति",
+    body: [
+      "हर सामग्री चार में से एक स्थिति में रहती है: प्रारूप (draft), समीक्षा (review), प्रकाशित (published) या संग्रहित (archived)। केवल प्रकाशित सामग्री साइट पर और खोज-इंजनों के लिए दिखती है।",
+    ],
+  },
+  {
+    title: "6. सुधार",
+    body: [
+      "कोई त्रुटि दिखे तो संपर्क पृष्ठ पर दिए माध्यम से बताइए। सुधार के बाद पृष्ठ पर संशोधन की तिथि बदल दी जाती है।",
+    ],
+  },
+];
 
 export default function EditorialPolicyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <Breadcrumbs items={[{ label: "संपादकीय नीति" }]} />
-
-      <div className="border-b border-gold/20 pb-6 space-y-2">
-        <span className="text-xs font-semibold text-saffron uppercase tracking-wider">
-          प्रामाणिकता एवं विश्वसनीयता
-        </span>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-maroon">
-          {brandConfig.nameHi} संपादकीय एवं संशोधन नीति
-        </h1>
-        <p className="text-stone text-xs sm:text-sm">
-          अंतिम अद्यतन: वर्ष 2026 · संपादकीय मंडल, {brandConfig.nameHi}
-        </p>
-      </div>
-
-      <div className="bg-cream border border-gold/25 rounded-2xl p-6 sm:p-8 space-y-6 text-charcoal text-sm leading-relaxed">
-        <section className="space-y-3">
-          <h2 className="font-serif text-xl font-bold text-maroon">
-            1. शास्त्रीय प्रामाणिकता एवं स्रोत संदर्भ
-          </h2>
-          <p className="text-stone">
-            {brandConfig.nameHi} पर प्रकाशित प्रत्येक मंत्र, श्लोक, स्तोत्र, व्रत कथा एवं पंचांग को केवल प्रामाणिक सनातन धर्मग्रंथों (चार वेद, 108 उपनिषद्, 18 महापुराण, वाल्मीकि रामायण, रामचरितमानस, श्रीमद्भगवद्गीता एवं पारंपरिक सूर्य सिद्धांत) से ही उद्धृत किया जाता है।
-          </p>
-          <p className="text-stone">
-            हम किसी भी सामग्री को बिना मूल ग्रंथ संदर्भ, मण्डल, सूक्त, अध्याय अथवा श्लोक संख्या के प्रकाशित नहीं करते।
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-serif text-xl font-bold text-maroon">
-            2. तथ्य एवं आस्था का स्पष्ट विभेदन
-          </h2>
-          <p className="text-stone">
-            हम ऐतिहासिक प्रमाण, भौगोलिक स्थिति, पारंपरिक आस्था और लोक-मान्यताओं के मध्य स्पष्ट विभेद बनाए रखते हैं। मंदिर के दर्शन समय, मार्ग एवं इतिहास की पुष्टि आधिकारिक अथवा भौगोलिक स्रोतों से की जाती है।
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-serif text-xl font-bold text-maroon">
-            3. अंधविश्वास एवं चमत्कारिक दावों का निषेध
-          </h2>
-          <p className="text-stone">
-            {brandConfig.nameHi} किसी भी मंत्र, रत्न, ताबीज अथवा पूजा से अलौकिक चमत्कार, असाध्य रोगों के शर्तिया उपचार, लॉटरी अथवा रातों-रात धनवान बनने जैसे अवैज्ञानिक व भ्रामक दावों का पूर्णतः विरोध करता है। मंत्र साधना को आत्मिक शांति, चित्त की शुद्धि और ईश्वर भक्ति का माध्यम माना जाता है।
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-serif text-xl font-bold text-maroon">
-            4. उपयोगकर्ता संशोधन एवं त्रुटि सुधार (Corrections)
-          </h2>
-          <p className="text-stone">
-            यदि किसी पाठक को किसी श्लोक की वर्तनी, देवनागरी मात्रा, भावार्थ अथवा तिथि में कोई विसंगति प्रतीत होती है, तो वे हमारे संपर्क प्रपत्र अथवा {brandConfig.supportEmail} पर ग्रंथ संदर्भ सहित संशोधन भेज सकते हैं। हमारा संपादकीय दल 48 घंटे के भीतर उसकी समीक्षा कर सुधार करता है।
-          </p>
-        </section>
+      <header className="space-y-2 border-b border-stone-lighter pb-6">
+        <h1 className="font-serif text-3xl sm:text-4xl text-maroon">संपादकीय नीति</h1>
+        <p className="text-stone">{brandConfig.nameHi} पर सामग्री कैसे चुनी, जाँची और सुधारी जाती है।</p>
+      </header>
+      <div className="space-y-6 leading-relaxed">
+        {sections.map((section) => (
+          <section key={section.title} className="space-y-2">
+            <h2 className="font-serif text-xl text-maroon">{section.title}</h2>
+            {section.body.map((p) => (
+              <p key={p} className="text-charcoal">
+                {p}
+              </p>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   );

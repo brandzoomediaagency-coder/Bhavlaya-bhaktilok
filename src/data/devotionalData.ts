@@ -919,24 +919,19 @@ export interface AuthorItem {
   articlesCount: number;
 }
 
+// Authors. Only real, identifiable contributors may be listed here, with their consent.
+// Earlier entries described invented scholars with invented degrees; they were removed on
+// 18 Dec 2026 (see docs/website/CONTENT-SOURCE-AND-RIGHTS.md). Until named reviewers are
+// confirmed by the owner, content is credited to the editorial team.
 export const AUTHORS: AuthorItem[] = [
   {
-    id: "auth1",
-    slug: "acharya-vidyadhar-shastri",
-    name: "आचार्य विद्याधर शास्त्री",
-    role: "मुख्य धार्मिक संपादक एवं संस्कृत विद्वान",
-    bio: "सम्पूर्णानन्द संस्कृत विश्वविद्यालय, वाराणसी से वेदांत में स्वर्ण पदक विजेता। पिछले 25 वर्षों से वैदिक वाङ्मय, उपनिषद् और सनातन धर्मग्रंथों के अनुसंधान एवं संपादन में संलग्न।",
-    credentials: "एम.ए. (संस्कृत), विद्यावाचस्पति (वेदांत)",
-    articlesCount: 42,
-  },
-  {
-    id: "auth2",
-    slug: "dr-ananya-sharma",
-    name: "डॉ. अनन्या शर्मा",
-    role: "वरिष्ठ संस्कृति एवं इतिहास शोधकर्ता",
-    bio: "प्राचीन भारतीय इतिहास, मंदिर वास्तुकला और ज्योतिर्लिंग तीर्थ परंपरा की विशेषज्ञ शोधकर्ता। अनेक राष्ट्रीय पत्रिकाओं में सनातन संस्कृति पर शोध पत्र प्रकाशित।",
-    credentials: "पीएच.डी. (प्राचीन भारतीय इतिहास एवं संस्कृति)",
-    articlesCount: 28,
+    id: "editorial-team",
+    slug: "bhaktinagari-editorial-team",
+    name: "भक्तिनगरी संपादकीय टीम",
+    role: "सामग्री संकलन एवं संपादन",
+    bio: "भक्तिनगरी की सामग्री Code Crew Labs की संपादकीय टीम संकलित करती है। हर पाठ के साथ उसका स्रोत लिखा जाता है; जाँच की प्रक्रिया संपादकीय नीति में दी गई है।",
+    credentials: "",
+    articlesCount: 0,
   },
 ];
 
@@ -963,7 +958,7 @@ export const ARTICLES: ArticleItem[] = [
     title: "द्वादश ज्योतिर्लिंग: उत्पत्ति, पौराणिक इतिहास एवं आध्यात्मिक रहस्य",
     category: "मंदिर व तीर्थ",
     excerpt: "भारत के 12 पावन ज्योतिर्लिंगों का पौराणिक रहस्य, शिव महापुराण के प्रमाण और उनके दर्शन से प्राप्त होने वाले आत्मिक लाभों का प्रामाणिक विवेचन।",
-    authorId: "auth1",
+    authorId: "editorial-team",
     publishedDate: "15 नवंबर 2026",
     readingTimeMinutes: 7,
     tags: ["ज्योतिर्लिंग", "भगवान शिव", "शिव महापुराण", "तीर्थ यात्रा"],
@@ -999,7 +994,7 @@ export const ARTICLES: ArticleItem[] = [
     title: "श्रीमद्भगवद्गीता का निष्काम कर्मयोग: आधुनिक तनाव का शाश्वत समाधान",
     category: "सनातन दर्शन",
     excerpt: "प्रतिस्पर्धा और मानसिक तनाव के युग में भगवान श्री कृष्ण का 'कर्मण्येवाधिकारस्ते' का सिद्धांत कैसे संतुलित और आनंदमय जीवन का मार्ग दिखाता है।",
-    authorId: "auth1",
+    authorId: "editorial-team",
     publishedDate: "12 नवंबर 2026",
     readingTimeMinutes: 6,
     tags: ["भगवद्गीता", "कर्मयोग", "श्री कृष्ण", "मानसिक शांति"],
@@ -1026,7 +1021,7 @@ export const ARTICLES: ArticleItem[] = [
     title: "मंदिर में घंटी और शंख नाद: आध्यात्मिक महत्व एवं भौतिक ध्वनिकी विज्ञान",
     category: "वैदिक विज्ञान",
     excerpt: "पूजा और आरती के समय बजने वाली पीतल की घंटी और दक्षिणावर्ती शंख के 136.1 Hz से 2000 Hz आवृत्ति कम्पन, चक्र शोधन और सकारात्मक ऊर्जा का वैज्ञानिक अध्ययन।",
-    authorId: "auth2",
+    authorId: "editorial-team",
     publishedDate: "14 नवंबर 2026",
     readingTimeMinutes: 5,
     tags: ["मंदिर घंटी", "शंख नाद", "नाद योग", "ध्वनिकी"],
@@ -1047,7 +1042,7 @@ export const ARTICLES: ArticleItem[] = [
     title: "चतुर्वेद परिचय: सनातन ज्ञान, ऋचाएं और वैदिक जीवन दृष्टि",
     category: "धर्म ग्रंथ",
     excerpt: "ऋग्वेद, यजुर्वेद, सामवेद एवं अथर्ववेद की संरचना, शाखाएं, प्रमुख सूक्त और मानव जीवन के चतुर्विध पुरुषार्थ (धर्म, अर्थ, काम, मोक्ष) का आधारभूत विश्लेषण।",
-    authorId: "auth1",
+    authorId: "editorial-team",
     publishedDate: "15 नवंबर 2026",
     readingTimeMinutes: 8,
     tags: ["वेद", "ऋग्वेद", "सामवेद", "सनातन धर्म"],
@@ -1068,7 +1063,7 @@ export const ARTICLES: ArticleItem[] = [
     title: "महामृत्युंजय महामंत्र: जप विधि, शुद्ध उच्चारण एवं आरोग्य फल",
     category: "मंत्र साधना",
     excerpt: "ऋग्वेद के सातवें मण्डल का त्र्यम्बक मंत्र: महर्षि वशिष्ठ और मार्कण्डेय द्वारा अनुभूत अकाल मृत्यु निवारक और संजीवनी ऊर्जा प्रदाता विधान।",
-    authorId: "auth2",
+    authorId: "editorial-team",
     publishedDate: "16 नवंबर 2026",
     readingTimeMinutes: 6,
     tags: ["महामृत्युंजय", "भगवान शिव", "मंत्र जप", "आरोग्य"],
@@ -1089,7 +1084,7 @@ export const ARTICLES: ArticleItem[] = [
     title: "निर्जला एकादशी महाव्रत: महत्व, फलाहार नियम एवं जल घट दान विधान",
     category: "त्योहार व व्रत",
     excerpt: "वर्ष की चौबीस एकादशियों का संपूर्ण फल प्रदान करने वाली भीमसेनी एकादशी: निर्जल उपवास, तुलसी दल पूजन और ग्रीष्म ऋतु में शीतलता प्रदान करने वाले दान का विधान।",
-    authorId: "auth1",
+    authorId: "editorial-team",
     publishedDate: "17 नवंबर 2026",
     readingTimeMinutes: 5,
     tags: ["एकादशी", "निर्जला एकादशी", "व्रत", "भगवान विष्णु"],

@@ -1,5 +1,5 @@
 /**
- * Bhavlaya Production Service Worker
+ * BhaktiNagari service worker (formerly Bhavlaya)
  * Version: bhavlaya-v1.0.0
  * 
  * Standards Compliant Offline Caching, Stale-While-Revalidate & Network-First for Panchang

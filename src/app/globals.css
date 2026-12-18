@@ -1,28 +1,46 @@
 @import "tailwindcss";
 
-/* Bhavlaya Design System - Custom Theme */
+/* BhaktiNagari Design System — see docs/website/DESIGN-SYSTEM.md
+   Brand palette (exact values from the BhaktiNagari brand guide) is exposed as --color-brand-*.
+   The older working token names (saffron, gold, maroon, …) are kept so every existing page
+   picks up the new identity, and are mapped to accessible tones of the brand palette:
+   anything used as small text meets WCAG AA (4.5:1) on Warm Ivory and white. */
 @theme {
-  /* Colors */
-  --color-ivory: #FAF8F2;
-  --color-cream: #FFFDF8;
-  --color-saffron: #D97706;
-  --color-saffron-light: #F59E0B;
-  --color-saffron-dark: #B45309;
-  --color-gold: #B58A43;
-  --color-gold-light: #D4A843;
-  --color-maroon: #651D32;
-  --color-maroon-light: #8B2848;
-  --color-charcoal: #22201E;
-  --color-stone: #81786B;
-  --color-stone-light: #A39E93;
-  --color-stone-lighter: #D1CCC3;
+  /* Brand palette (exact) */
+  --color-brand-temple: #39251F;   /* Temple Brown */
+  --color-brand-ivory: #FFF8ED;    /* Warm Ivory */
+  --color-brand-cream: #F5EBDD;    /* Soft Cream */
+  --color-brand-gold: #B58B55;     /* Antique Gold */
+  --color-brand-saffron: #C7804B;  /* Muted Saffron */
+  --color-brand-sage: #435B50;     /* Deep Sage */
+  --color-brand-text: #292722;     /* Primary Text */
+  --color-brand-muted: #777269;    /* Secondary Text */
+  --color-brand-divider: #EAE5DC;  /* Divider */
+
+  /* Working tokens */
+  --color-ivory: #FFF8ED;          /* page background */
+  --color-cream: #FFFCF7;          /* card surface, a step lighter than ivory */
+  --color-soft-cream: #F5EBDD;     /* tinted panels */
+  --color-saffron: #9B5624;        /* accent text, links, buttons (5.3:1 on ivory) */
+  --color-saffron-light: #C7804B;  /* Muted Saffron: icons, fills, large text only */
+  --color-saffron-dark: #7A4119;   /* hover and pressed */
+  --color-gold: #8A6534;           /* antique gold text tone (5.0:1) */
+  --color-gold-light: #B58B55;     /* Antique Gold: borders, ornaments, rules */
+  --color-maroon: #39251F;         /* Temple Brown: headings, primary dark */
+  --color-maroon-light: #5A3B31;
+  --color-sage: #435B50;           /* Deep Sage: calm accents, success, Panchang */
+  --color-sage-light: #6E877B;
+  --color-charcoal: #292722;       /* body text */
+  --color-stone: #6B665D;          /* secondary text (5.4:1) */
+  --color-stone-light: #777269;    /* Secondary Text: large or non-essential text */
+  --color-stone-lighter: #EAE5DC;  /* Divider */
 
   /* Fonts */
-  --font-sans: var(--font-noto-sans), "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif), "Noto Serif Devanagari", Georgia, serif;
-  --font-inter: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-mukta), "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: var(--font-tiro), "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+  --font-inter: var(--font-mukta), "Mukta", system-ui, sans-serif;
 
-  /* Border Radius */
+/* Border Radius */
   --radius-card: 12px;
   --radius-button: 8px;
   --radius-modal: 16px;
@@ -55,6 +73,11 @@ body {
   line-height: 1.8;
 }
 
+/* Headings use Tiro Devanagari Hindi; it reads best a little larger and with open leading. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
 .text-sanskrit {
   font-family: var(--font-serif);
   line-height: 2;
@@ -68,7 +91,7 @@ body {
 
 /* Saffron gradient */
 .bg-saffron-gradient {
-  background: linear-gradient(135deg, var(--color-saffron) 0%, var(--color-gold) 100%);
+  background: linear-gradient(135deg, var(--color-saffron) 0%, var(--color-maroon) 100%);
 }
 
 /* Premium card hover effect */
@@ -194,7 +217,7 @@ body.reading-warm-mode .bg-white {
 
 /* Selection styling */
 ::selection {
-  background-color: rgba(217, 119, 6, 0.15);
+  background-color: rgba(199, 128, 75, 0.22);
   color: var(--color-charcoal);
 }
 

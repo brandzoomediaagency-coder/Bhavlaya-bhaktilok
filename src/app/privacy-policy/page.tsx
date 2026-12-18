@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="font-serif text-xl font-bold text-maroon">1. परिचय एवं सूचना संग्रह</h2>
           <p className="text-stone">
-            {brandConfig.nameHi} ({brandConfig.proposedDomain}) में हम अपने पाठकों की गोपनीयता का सर्वोच्च सम्मान करते हैं। सार्वजनिक धार्मिक सामग्री पढ़ने अथवा सुनने के लिए किसी भी पंजीकरण अथवा व्यक्तिगत जानकारी की आवश्यकता नहीं होती।
+            {brandConfig.nameHi} ({brandConfig.activeDomain.replace("https://", "")}) में हम अपने पाठकों की गोपनीयता का सर्वोच्च सम्मान करते हैं। सार्वजनिक धार्मिक सामग्री पढ़ने अथवा सुनने के लिए किसी भी पंजीकरण अथवा व्यक्तिगत जानकारी की आवश्यकता नहीं होती।
           </p>
         </section>
 
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="font-serif text-xl font-bold text-maroon">4. संपर्क एवं डेटा सुरक्षा</h2>
           <p className="text-stone">
-            यदि आप संपर्क प्रपत्र के माध्यम से हमें नाम व ईमेल भेजते हैं, तो उसका उपयोग केवल आपके प्रश्न का उत्तर देने हेतु किया जाता है। हम किसी भी तृतीय पक्ष के साथ आपका डेटा साझा अथवा विक्रय नहीं करते। किसी भी प्रश्न हेतु आप हमें {brandConfig.supportEmail} पर संपर्क कर सकते हैं।
+            यदि आप हमें ईमेल भेजते हैं, तो आपका नाम व ईमेल केवल आपके प्रश्न का उत्तर देने के लिए उपयोग होता है। हम आपका डेटा किसी तृतीय पक्ष को साझा या विक्रय नहीं करते। संपर्क का माध्यम <a href="/contact" className="text-saffron underline">संपर्क पृष्ठ</a> पर है।
           </p>
         </section>
       </div>

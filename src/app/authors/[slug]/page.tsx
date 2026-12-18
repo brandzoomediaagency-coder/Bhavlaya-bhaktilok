@@ -52,10 +52,12 @@ export default async function AuthorProfilePage({ params }: Props) {
             {author.name}
           </h1>
           <p className="text-stone text-sm leading-relaxed">{author.bio}</p>
-          <div className="flex items-center gap-2 text-xs text-stone-light pt-1">
-            <Award className="w-4 h-4 text-saffron" />
-            <span>शैक्षणिक योग्यता: {author.credentials}</span>
-          </div>
+          {author.credentials && (
+            <div className="flex items-center gap-2 text-xs text-stone-light pt-1">
+              <Award className="w-4 h-4 text-saffron" />
+              <span>शैक्षणिक योग्यता: {author.credentials}</span>
+            </div>
+          )}
         </div>
       </div>
 

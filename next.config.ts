@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      // Invented author profiles were removed; send old links to the authors page.
+      { source: "/authors/acharya-vidyadhar-shastri", destination: "/authors/bhaktinagari-editorial-team", permanent: true },
+      { source: "/authors/dr-ananya-sharma", destination: "/authors/bhaktinagari-editorial-team", permanent: true },
       {
         source: "/tools/jap-mala",
         destination: "/tools/108-jap-mala-counter",

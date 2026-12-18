@@ -131,7 +131,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             <span className="text-[11px] font-semibold text-saffron uppercase tracking-wider block">लेखक परिचय</span>
             <h4 className="font-serif text-lg font-bold text-maroon">{author.name}</h4>
             <p className="text-stone leading-relaxed">{author.bio}</p>
-            <span className="text-stone-light text-xs block pt-1">योग्यता: {author.credentials}</span>
+            {author.credentials && <span className="text-stone-light text-xs block pt-1">योग्यता: {author.credentials}</span>}
           </div>
         </div>
       )}

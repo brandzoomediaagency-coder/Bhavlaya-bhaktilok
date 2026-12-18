@@ -71,7 +71,7 @@ export function FloatingQuickAccess() {
       try {
         await navigator.share({
           title: document.title,
-          text: "भावलय — जहाँ भक्ति और ज्ञान का संगम होता है।",
+          text: "भक्तिनगरी — भक्ति, ज्ञान और आस्था का अपना संसार।",
           url: window.location.href,
         });
       } catch {

@@ -33,7 +33,6 @@ export const siteConfig = {
   description: brandConfig.description,
   author: brandConfig.companyName,
   links: {
-    twitter: "https://twitter.com/bhavlaya",
     github: "https://github.com/brandzoomediaagency-coder/Bhavlaya-bhaktilok",
   },
 };

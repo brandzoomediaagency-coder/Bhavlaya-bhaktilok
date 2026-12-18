@@ -24,7 +24,7 @@ export function ShareModal({ isOpen, onClose, title, url }: ShareModalProps) {
   if (!isOpen) return null;
 
   const currentUrl = url || (typeof window !== "undefined" ? window.location.href : "");
-  const currentTitle = title || (typeof document !== "undefined" ? document.title : "Bhavlaya - Where Devotion Meets Knowledge");
+  const currentTitle = title || (typeof document !== "undefined" ? document.title : "BhaktiNagari – Your Own World of Devotion, Wisdom & Faith");
 
   const handleCopy = async () => {
     try {

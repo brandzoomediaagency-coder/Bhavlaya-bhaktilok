@@ -216,7 +216,7 @@ export function PWAInstallModal({
               className="flex-1 py-3 px-4 bg-saffron hover:bg-saffron-light text-white font-semibold text-xs sm:text-sm rounded-xl transition-all shadow-sm flex items-center justify-center gap-2"
             >
               <Download className="w-4 h-4" />
-              <span>Bhavlaya ऐप इंस्टॉल करें</span>
+              <span>भक्तिनगरी इंस्टॉल करें</span>
             </button>
           ) : (
             <button

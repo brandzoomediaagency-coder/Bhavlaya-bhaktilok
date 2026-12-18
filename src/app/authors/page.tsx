@@ -42,7 +42,7 @@ export default function AuthorsListingPage() {
                 <div className="space-y-1">
                   <h3 className="font-serif text-2xl font-bold text-maroon">{author.name}</h3>
                   <p className="text-saffron-dark text-xs font-semibold">{author.role}</p>
-                  <p className="text-xs text-stone-light">योग्यता: {author.credentials}</p>
+                  {author.credentials && <p className="text-xs text-stone-light">योग्यता: {author.credentials}</p>}
                 </div>
               </div>
 
@@ -52,7 +52,7 @@ export default function AuthorsListingPage() {
 
               <div className="pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
                 <span className="font-medium text-charcoal">
-                  कुल प्रकाशित आलेख: <strong className="text-saffron">{author.articlesCount}</strong>
+                  कुल प्रकाशित आलेख: <strong className="text-saffron">{authorArticles.length}</strong>
                 </span>
                 <Link
                   href={`/authors/${author.slug}`}

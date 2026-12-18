@@ -1,6 +1,5 @@
-// Bhavlaya Centralized Brand Architecture & Configuration
-// All brand-dependent and domain-dependent values are configured centrally here.
-// Rebranding or domain updates require editing ONLY this file or setting ENV variables.
+// BhaktiNagari — central brand and domain configuration.
+// Every brand- or domain-dependent value lives here so the rest of the site never hardcodes them.
 
 export interface BrandConfig {
   name: string;
@@ -12,76 +11,86 @@ export interface BrandConfig {
   description: string;
   descriptionHi: string;
   category: string;
-  proposedDomain: string;
-  legacyDomain: string;
+  /** Former brand names, kept for search ("alternateName") and redirects. */
+  formerNames: string[];
   activeDomain: string;
   companyName: string;
   companyCredit: string;
   companyCreditHi: string;
+  /** Public support email. Empty until the owner confirms a real, monitored address. */
   supportEmail: string;
   appDisplayName: string;
+  /** Android application ID. Must never change. */
+  androidAppId: string;
+  /** Google Play listing. Empty until the app is actually published. */
+  playStoreUrl: string;
   locale: string;
   language: string;
   themeColor: string;
-  social: {
-    youtube: string;
-    facebook: string;
-    instagram: string;
-    telegram: string;
-    whatsapp: string;
-  };
+  /** Official social profiles. Only add a profile once the owner confirms it exists. */
+  social: Partial<Record<"youtube" | "facebook" | "instagram" | "telegram" | "whatsapp" | "x", string>>;
 }
 
-// Check if a custom domain is specified in the environment, otherwise default to the active runtime domain
-const domainFromEnv = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_SITE_DOMAIN;
+/** The deployment's permanent address. Never changed without the owner's approval. */
+const PERMANENT_DOMAIN = "https://bhavlaya-bhaktilok.vercel.app";
+
+function resolveActiveDomain(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.NEXT_PUBLIC_SITE_DOMAIN,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ];
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const value = raw.trim().replace(/\/+$/, "");
+    if (!value) continue;
+    // A localhost address must never leak into canonical/OG tags of a deployed build.
+    if (/localhost|127\.0\.0\.1/.test(value) && process.env.VERCEL) continue;
+    return value.startsWith("http") ? value : `https://${value}`;
+  }
+  return PERMANENT_DOMAIN;
+}
 
 export const brandConfig: BrandConfig = {
-  // Brand Identity
-  name: "Bhavlaya",
-  nameHi: "भावलय",
-  tagline: "Where Devotion Meets Knowledge.",
-  taglineHi: "भक्ति, ज्ञान और साधना का डिजिटल संसार।",
-  heroHeadingHi: "भावलय में आपका स्वागत है।",
-  heroDescriptionHi: "भक्ति, साधना, सनातन ज्ञान और आध्यात्मिक अनुभवों की एक नई डिजिटल दुनिया। भजन, सिद्ध मंत्र, पावन चालीसा, धर्मग्रंथ, प्रमुख तीर्थ और दैनिक पंचांग — सब कुछ एक ही पावन स्थान पर।",
+  name: "BhaktiNagari",
+  nameHi: "भक्तिनगरी",
+  tagline: "Your Own World of Devotion, Wisdom & Faith.",
+  taglineHi: "भक्ति, ज्ञान और आस्था का अपना संसार।",
+  heroHeadingHi: "भक्तिनगरी में आपका स्वागत है",
+  heroDescriptionHi:
+    "भजन, मंत्र, आरती, चालीसा, मंदिर, पंचांग, व्रत-त्योहार और सनातन ज्ञान — सरल हिंदी में, स्रोत के साथ, एक ही स्थान पर।",
 
   description:
-    "Explore Bhavlaya for devotional Bhajans, Mantras, Aarti, Chalisa, Hindu scriptures, temples, festivals, Panchang and spiritual knowledge.",
+    "BhaktiNagari is a Sanatan Dharma devotional platform: bhajans, mantras, aarti, chalisa, temples, Panchang, festivals and spiritual knowledge in Hindi and English.",
   descriptionHi:
-    "भावलय पर पढ़ें व सुनें संपूर्ण भजन, आरती संग्रह, सिद्ध मंत्र साधना, पावन चालीसा, दैनिक पंचांग, व्रत-त्योहार व सनातन धर्मग्रंथ सरल हिंदी में।",
+    "भक्तिनगरी पर पढ़ें भजन, आरती, मंत्र, चालीसा, दैनिक पंचांग, व्रत-त्योहार, मंदिर और सनातन धर्मग्रंथ — सरल हिंदी में।",
 
-  category: "Sanatan Dharma, Devotional Content, Spiritual Knowledge and Digital Spiritual Experiences",
+  category: "Sanatan Dharma, devotional content and spiritual knowledge",
+  formerNames: ["Bhavlaya", "भावलय"],
 
-  // Domain Configuration (Decoupled from brand name)
-  proposedDomain: "https://bhavlaya.com",
-  legacyDomain: "https://www.bhaktilok.in",
-  // The active domain can be configured via environment variable or switched upon DNS verification
-  activeDomain: domainFromEnv ? domainFromEnv.replace(/\/+$/, "") : "https://bhavlaya.com",
+  activeDomain: resolveActiveDomain(),
 
-  // Development & Corporate Identity
   companyName: "Code Crew Labs",
   companyCredit: "A Code Crew Labs Product",
-  companyCreditHi: "Technology by Code Crew Labs",
-  supportEmail: "support@bhavlaya.com",
+  companyCreditHi: "Code Crew Labs द्वारा विकसित",
+  supportEmail: "",
 
-  // Application
-  appDisplayName: "Bhavlaya – Bhakti & Spirituality",
+  appDisplayName: "BhaktiNagari",
+  androidAppId: "com.codecrewlabs.bhavlaya",
+  playStoreUrl: "",
 
-  // Localization
   locale: "hi_IN",
   language: "hi",
-  themeColor: "#D97706", // Saffron
+  themeColor: "#39251F",
 
-  // Official Social Handles
-  social: {
-    youtube: "https://www.youtube.com/@BhavlayaOfficial",
-    facebook: "https://www.facebook.com/BhavlayaOfficial",
-    instagram: "https://www.instagram.com/bhavlaya",
-    telegram: "https://t.me/bhavlaya",
-    whatsapp: "https://whatsapp.com/channel/bhavlaya",
-  },
+  social: {},
 };
 
-// Re-export helper for content citation strings
+/** Social profiles that have actually been configured, as [network, url] pairs. */
+export function configuredSocialLinks(): Array<[string, string]> {
+  return Object.entries(brandConfig.social).filter((entry): entry is [string, string] => Boolean(entry[1]));
+}
+
 export function getCitationString(title: string, path: string = ""): string {
   const url = `${brandConfig.activeDomain}${path}`;
   return `स्रोत: ${brandConfig.nameHi} (${brandConfig.name}) — ${url}`;

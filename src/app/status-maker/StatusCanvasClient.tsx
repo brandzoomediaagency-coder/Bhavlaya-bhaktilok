@@ -21,10 +21,10 @@ const ASPECT_RATIOS: AspectRatio[] = [
 ];
 
 const THEMES = [
-  { id: "saffron", name: "केसरिया (Saffron)", bg: "#D97706", text: "#FFFFFF", accent: "#FEF3C7" },
-  { id: "maroon", name: "मैरून (Royal Maroon)", bg: "#651D32", text: "#FFFDF8", accent: "#FDE68A" },
-  { id: "gold", name: "स्वर्ण (Antique Gold)", bg: "#22201E", text: "#FDE68A", accent: "#D97706" },
-  { id: "ivory", name: "श्वेत (Warm Ivory)", bg: "#FAF8F2", text: "#22201E", accent: "#D97706" },
+  { id: "saffron", name: "केसरिया (Muted Saffron)", bg: "#9B5624", text: "#FFFFFF", accent: "#F5EBDD" },
+  { id: "maroon", name: "मंदिर भूरा (Temple Brown)", bg: "#39251F", text: "#FFF8ED", accent: "#B58B55" },
+  { id: "gold", name: "स्वर्ण (Antique Gold)", bg: "#292722", text: "#F5EBDD", accent: "#B58B55" },
+  { id: "ivory", name: "श्वेत (Warm Ivory)", bg: "#FFF8ED", text: "#292722", accent: "#9B5624" },
   { id: "night", name: "नील वर्ण (Cosmic Night)", bg: "#0F172A", text: "#F8FAFC", accent: "#38BDF8" },
 ];
 
@@ -146,7 +146,7 @@ export function StatusCanvasClient() {
     if (!canvas) return;
     setIsExporting(true);
     const link = document.createElement("a");
-    link.download = `bhavlaya-status-${Date.now()}.${format}`;
+    link.download = `bhaktinagari-status-${Date.now()}.${format}`;
     link.href = canvas.toDataURL(`image/${format}`, 0.95);
     link.click();
     setTimeout(() => setIsExporting(false), 800);
@@ -154,7 +154,7 @@ export function StatusCanvasClient() {
 
   // WhatsApp Share Direct
   const handleWhatsAppShare = () => {
-    const text = `🌸 *${selectedQuote.deity} वंदना*\n\n"${customText}"\n\n— ${selectedQuote.source}\n\n📲 भावलय स्टेटस स्टूडियो से निर्मित: ${brandConfig.activeDomain}/status-maker`;
+    const text = `🌸 *${selectedQuote.deity} वंदना*\n\n"${customText}"\n\n— ${selectedQuote.source}\n\n📲 भक्तिनगरी स्टेटस स्टूडियो से निर्मित: ${brandConfig.activeDomain}/status-maker`;
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
   };
@@ -299,7 +299,7 @@ export function StatusCanvasClient() {
                 onChange={(e) => setShowWatermark(e.target.checked)}
                 className="rounded accent-saffron"
               />
-              <span>भावलय वॉटरमार्क जोड़ें</span>
+              <span>भक्तिनगरी वॉटरमार्क जोड़ें</span>
             </label>
           </div>
         </div>

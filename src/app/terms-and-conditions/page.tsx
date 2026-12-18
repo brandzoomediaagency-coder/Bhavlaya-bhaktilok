@@ -24,7 +24,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="font-serif text-xl font-bold text-maroon">1. सेवा की स्वीकृति</h2>
           <p className="text-stone">
-            {brandConfig.nameHi} ({brandConfig.proposedDomain}) का उपयोग करके आप इन नियमों एवं शर्तों से बंधे होने की सहमति देते हैं। यदि आप इनसे सहमत नहीं हैं, तो कृपया वेबसाइट का उपयोग न करें।
+            {brandConfig.nameHi} ({brandConfig.activeDomain.replace("https://", "")}) का उपयोग करके आप इन नियमों एवं शर्तों से बंधे होने की सहमति देते हैं। यदि आप इनसे सहमत नहीं हैं, तो कृपया वेबसाइट का उपयोग न करें।
           </p>
         </section>
 

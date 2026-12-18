@@ -50,7 +50,7 @@ export function PWAInstallButton({
           onClick={handleClick}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron text-white text-xs font-semibold hover:bg-saffron-light transition-all shadow-xs ${className}`}
           aria-label="ऐप इंस्टॉल करें"
-          title="Bhavlaya ऐप इंस्टॉल करें"
+          title="भक्तिनगरी इंस्टॉल करें"
         >
           <Download className="w-3.5 h-3.5" />
           <span>ऐप इंस्टॉल करें</span>
@@ -63,7 +63,7 @@ export function PWAInstallButton({
           className={`inline-flex items-center gap-2 text-xs text-stone hover:text-saffron transition-colors ${className}`}
         >
           <Download className="w-4 h-4 text-saffron" />
-          <span>Bhavlaya ऐप इंस्टॉल करें</span>
+          <span>भक्तिनगरी इंस्टॉल करें</span>
         </button>
       )}
 
@@ -73,7 +73,7 @@ export function PWAInstallButton({
           className={`w-full py-2.5 px-4 rounded-xl bg-saffron text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs ${className}`}
         >
           <Download className="w-4 h-4" />
-          <span>Bhavlaya ऐप इंस्टॉल करें</span>
+          <span>भक्तिनगरी इंस्टॉल करें</span>
         </button>
       )}
 

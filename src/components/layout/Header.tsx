@@ -268,7 +268,7 @@ export function Header() {
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium text-stone flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-saffron" />
-                <span>भावलय बहुभाषी खोज (हिन्दी, Hinglish, English)</span>
+                <span>भक्तिनगरी बहुभाषी खोज (हिन्दी, Hinglish, English)</span>
               </span>
               <button
                 onClick={() => setIsSearchOpen(false)}
@@ -297,7 +297,7 @@ export function Header() {
             >
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-gold-light" />
-                <span>भावलय प्रीमियम (सिर्फ ₹1 में 3 दिन)</span>
+                <span>भक्तिनगरी प्रीमियम (सिर्फ ₹1 में 3 दिन)</span>
               </div>
               <ArrowRight className="w-4 h-4" />
             </Link>

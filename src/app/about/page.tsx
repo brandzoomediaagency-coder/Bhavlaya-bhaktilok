@@ -3,7 +3,7 @@ import { brandConfig } from "@/config/brand";
 import { ShieldCheck, Sparkles, Heart, BookOpen, Users, Compass } from "lucide-react";
 
 export const metadata = {
-  title: `हमारे बारे में (About Bhavlaya) · परिचय एवं उद्देश्य | ${brandConfig.nameHi}`,
+  title: `हमारे बारे में (About BhaktiNagari) · परिचय एवं उद्देश्य | ${brandConfig.nameHi}`,
   description: `${brandConfig.nameHi} (${brandConfig.name}) का परिचय, उद्देश्य, संपादकीय मानक एवं सनातन धर्म के प्रामाणिक डिजिटल संरक्षण की यात्रा।`,
 };
 

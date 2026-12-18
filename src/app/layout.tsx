@@ -1,30 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Devanagari, Noto_Serif_Devanagari, Inter } from "next/font/google";
+import { Mukta, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { FloatingQuickAccess } from "@/components/layout/FloatingQuickAccess";
 import { siteConfig, brandConfig } from "@/config/site";
+import { configuredSocialLinks } from "@/config/brand";
 
-const notoSans = Noto_Sans_Devanagari({
+// Mukta: UI and body text in Hindi and English. Tiro Devanagari Hindi: headings and verses.
+const mukta = Mukta({
   subsets: ["devanagari", "latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-noto-sans",
+  variable: "--font-mukta",
   display: "swap",
 });
 
-const notoSerif = Noto_Serif_Devanagari({
+const tiro = Tiro_Devanagari_Hindi({
   subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-serif",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-tiro",
   display: "swap",
 });
 
@@ -42,11 +38,11 @@ export const metadata: Metadata = {
   },
   description: brandConfig.description,
   keywords: [
-    "भावलय", "Bhavlaya", "भजन", "मंत्र", "आरती", "चालीसा", "पंचांग", "दैनिक पंचांग",
+    "भक्तिनगरी", "BhaktiNagari", "भजन", "मंत्र", "आरती", "चालीसा", "पंचांग", "दैनिक पंचांग",
     "व्रत त्योहार", "सनातन धर्म", "हिंदू धर्म", "श्रीमद्भगवद्गीता",
     "bhajan", "mantra", "aarti", "chalisa", "panchang", "sanatan dharma", "spirituality",
   ],
-  authors: [{ name: `${brandConfig.nameHi} संपादकीय मंडल` }],
+  authors: [{ name: brandConfig.companyName }],
   creator: brandConfig.companyName,
   publisher: brandConfig.name,
   robots: { index: true, follow: true, "max-image-preview": "large" as const },
@@ -98,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="hi"
-      className={`${notoSans.variable} ${notoSerif.variable} ${inter.variable}`}
+      className={`${mukta.variable} ${tiro.variable}`}
     >
       <head>
         <script
@@ -111,16 +107,16 @@ export default function RootLayout({
                   "@type": "Organization",
                   "@id": `${brandConfig.activeDomain}/#organization`,
                   name: brandConfig.name,
-                  alternateName: [brandConfig.nameHi, `${brandConfig.name}.com`, `${brandConfig.name} Sanatan`],
+                  alternateName: [brandConfig.nameHi, ...brandConfig.formerNames],
                   url: brandConfig.activeDomain,
                   logo: {
                     "@type": "ImageObject",
-                    url: `${brandConfig.activeDomain}/icon`,
+                    url: `${brandConfig.activeDomain}/brand/logo-symbol-512.png`,
                     width: 512,
                     height: 512,
                   },
                   description: brandConfig.description,
-                  sameAs: Object.values(brandConfig.social),
+                  sameAs: configuredSocialLinks().map(([, url]) => url),
                 },
                 {
                   "@type": "WebSite",
