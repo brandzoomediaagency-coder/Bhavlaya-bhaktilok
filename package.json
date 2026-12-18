@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "test:panchang": "tsx ./src/lib/panchangEngine.test.ts",
+    "test:astro": "tsx ./src/lib/astro/panchang.test.ts",
     "test:search": "tsx ./src/lib/searchEngine.test.ts",
     "test:subscription": "tsx ./src/lib/subscriptionEngine.test.ts",
     "lint": "eslint"
